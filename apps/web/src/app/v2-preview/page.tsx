@@ -1,5 +1,5 @@
 import { StudioApp } from "@/components/StudioApp";
 
-export default function HomePage() {
+export default function V2PreviewPage() {
   return <StudioApp />;
 }

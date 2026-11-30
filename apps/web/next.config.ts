@@ -5,6 +5,16 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/studio-core.html",
+        },
+      ],
+    };
+  },
 };
 
 export default nextConfig;
