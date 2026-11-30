@@ -2,6 +2,7 @@
   "name": "@figotomasyon/web",
   "version": "2.0.0",
   "private": true,
+  "packageManager": "pnpm@9.15.4",
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
@@ -12,9 +13,9 @@
   "dependencies": {
     "@figotomasyon/creative-schema": "workspace:*",
     "lucide-react": "^0.469.0",
-    "next": "15.1.6",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
+    "next": "^15.5.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
     "zod": "^3.24.1",
     "zustand": "^5.0.2"
   },
@@ -24,7 +25,7 @@
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
-    "eslint-config-next": "15.1.6",
+    "eslint-config-next": "^15.5.7",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
