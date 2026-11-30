@@ -1,0 +1,72 @@
+name: CI — Multi-Language Verification
+
+on:
+  push:
+    branches: [main, develop, "feat/**", "v2/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  web-and-schema:
+    name: TypeScript + Next.js Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Typecheck all TypeScript packages
+        run: pnpm typecheck
+      - name: Lint web app
+        run: pnpm lint
+      - name: Build Next.js production bundle
+        run: pnpm build
+      - name: Build Render Engine TypeScript bundle
+        run: pnpm build:render
+
+  python-ai-vision:
+    name: Python FastAPI AI Vision Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install AI Vision test dependencies
+        working-directory: services/ai-vision
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi httpx pillow numpy opencv-python-headless pytest pydantic
+      - name: Run pytest
+        working-directory: services/ai-vision
+        run: pytest -v
+
+  rust-wasm-imaging:
+    name: Rust WASM Imaging Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Cargo check & test
+        working-directory: packages/wasm-imaging
+        run: |
+          cargo test
+          cargo check --target wasm32-unknown-unknown
+
+  repo-integrity:
+    name: Repo Integrity Script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/verify_repo.py

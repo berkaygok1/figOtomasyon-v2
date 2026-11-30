@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   ETSTUR CREATIVE OS 2.0 — 7 LIVE STUDIO SKINS (DARK + LIGHT)
+   ============================================================================ */
+:root {
+  --ets-red: #e5252a;
+  --studio-accent: #3b82f6;
+  --studio-accent-2: #ff2a54;
+  --studio-bg: #f2f4f8;
+  --studio-header: #ffffff;
+  --studio-rail: #f8fafc;
+  --studio-sidebar: #ffffff;
+  --studio-stage: #ebeef5;
+  --studio-stage-dot: rgba(100, 116, 139, 0.34);
+  --studio-card: rgba(255, 255, 255, 0.94);
+  --studio-border: rgba(15, 23, 42, 0.09);
+  --studio-text: #0f172a;
+  --studio-muted: #64748b;
+}
+
+html.dark {
+  --studio-bg: #07080d;
+  --studio-header: #0a0c12;
+  --studio-rail: #07080d;
+  --studio-sidebar: #0d0f17;
+  --studio-stage: #090b11;
+  --studio-stage-dot: rgba(255, 255, 255, 0.1);
+  --studio-card: rgba(20, 23, 35, 0.88);
+  --studio-border: rgba(255, 255, 255, 0.09);
+  --studio-text: #f1f5f9;
+  --studio-muted: #94a3b8;
+}
+
+html[data-studio-skin="aurora"] {
+  --studio-accent: #06b6d4;
+  --studio-accent-2: #8b5cf6;
+}
+html.dark[data-studio-skin="aurora"] {
+  --studio-header: #071020;
+  --studio-rail: #050b17;
+  --studio-sidebar: #091426;
+  --studio-stage: #060d1a;
+}
+
+html[data-studio-skin="cinema"] {
+  --studio-accent: #f59e0b;
+  --studio-accent-2: #e5252a;
+}
+html.dark[data-studio-skin="cinema"] {
+  --studio-header: #111215;
+  --studio-rail: #0d0e10;
+  --studio-sidebar: #15161a;
+  --studio-stage: #101114;
+}
+
+html[data-studio-skin="editorial"] {
+  --studio-accent: #e5252a;
+  --studio-accent-2: #d97706;
+}
+html.dark[data-studio-skin="editorial"] {
+  --studio-header: #161311;
+  --studio-rail: #110f0d;
+  --studio-sidebar: #1a1614;
+  --studio-stage: #12100e;
+}
+
+html[data-studio-skin="crimson"] {
+  --studio-accent: #e5252a;
+  --studio-accent-2: #ff2a54;
+}
+html.dark[data-studio-skin="crimson"] {
+  --studio-header: #14080c;
+  --studio-rail: #0d0508;
+  --studio-sidebar: #180a0f;
+  --studio-stage: #100609;
+}
+
+html[data-studio-skin="emerald"] {
+  --studio-accent: #10b981;
+  --studio-accent-2: #0ea5e9;
+}
+html.dark[data-studio-skin="emerald"] {
+  --studio-header: #061712;
+  --studio-rail: #04100c;
+  --studio-sidebar: #081e17;
+  --studio-stage: #05130e;
+}
+
+html[data-studio-skin="royal"] {
+  --studio-accent: #8b5cf6;
+  --studio-accent-2: #ec4899;
+}
+html.dark[data-studio-skin="royal"] {
+  --studio-header: #110b22;
+  --studio-rail: #0b0716;
+  --studio-sidebar: #150e29;
+  --studio-stage: #0d091b;
+}
+
+body {
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.studio-stage-dots {
+  background-color: var(--studio-stage);
+  background-image: radial-gradient(var(--studio-stage-dot) 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+}
+
+.studio-surface {
+  background-color: var(--studio-sidebar);
+  border-color: var(--studio-border);
+}
+
+.studio-card {
+  background-color: var(--studio-card);
+  border-color: var(--studio-border);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}

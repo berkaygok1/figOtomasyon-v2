@@ -1,0 +1,20 @@
+{
+  "name": "figotomasyon-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ETSTUR Creative OS 2.0 — Multi-language (TypeScript + Python + FFmpeg + Rust/WASM) Design, Image & Video Automation Platform",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @figotomasyon/web dev",
+    "dev:render": "pnpm --filter @figotomasyon/render-engine dev",
+    "build": "pnpm --filter @figotomasyon/web build",
+    "build:render": "pnpm --filter @figotomasyon/render-engine build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @figotomasyon/web lint",
+    "verify:local": "python3 scripts/verify_repo.py"
+  }
+}

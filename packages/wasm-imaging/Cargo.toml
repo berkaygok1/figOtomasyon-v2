@@ -1,0 +1,15 @@
+[package]
+name = "figotomasyon-wasm-imaging"
+version = "2.0.0"
+edition = "2021"
+description = "High-speed Rust/WebAssembly pixel & water-boost focal crop engine for ETSTUR Creative OS 2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
